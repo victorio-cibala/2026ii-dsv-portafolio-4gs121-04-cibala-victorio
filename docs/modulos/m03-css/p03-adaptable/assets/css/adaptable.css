@@ -69,7 +69,7 @@
       /* La miniatura deja de flotar: en la tarjeta, la foto va arriba y ocupa
       todo el ancho. Mismo selector que en maquetacion.css: como esta hoja
       se lee después, gana sin aumentar la especificidad. */
-      #atencion .miniatura {
+      #atencion-clinica .miniatura {
       float: none;
       width: 100%;
       aspect-ratio: 4 / 3; /* misma forma en las cuatro tarjetas */
