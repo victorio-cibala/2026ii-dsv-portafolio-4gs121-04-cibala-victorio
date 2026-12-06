@@ -1,0 +1,282 @@
+/* =====================================================================
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
+   El formulario de prestamo.html. Mobile First: en el teléfono cada
+   etiqueta va encima de su campo; desde 48em, en dos columnas con Grid.
+
+   1. Grupos de campos (fieldset y legend)
+   2. Campos de texto, fecha y área de texto
+   3. Dos columnas desde 48em
+   4. Grupo de ejemplares: botones de opción y e.1 deshabilitado
+   5. Casillas de las condiciones
+   6. Estados: inválido tras interactuar
+   7. Botones
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Grupos de campos
+      Cada fieldset es una tarjeta y una cuadrícula de una columna; gap
+      separa los controles sin márgenes en cada uno.
+   --------------------------------------------------------------------- */
+form {
+  max-inline-size: 56rem;
+}
+
+form > fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e2);
+  min-inline-size: 0;
+  margin: 0 0 var(--e3);
+  padding: var(--e2) var(--e2) var(--e3);
+  border: 0.0625rem solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+form legend {
+  padding-inline: var(--e1);
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+form label {
+  font-weight: 600;
+}
+
+/* Ayudas de formato: tono suave, pegadas al campo que explican */
+form p[id^="ayuda"] {
+  margin: calc(var(--e1) * -1) 0 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+form br {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   2. Campos de texto, fecha y área de texto
+   --------------------------------------------------------------------- */
+form input:not([type="radio"], [type="checkbox"]),
+form textarea {
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  min-block-size: 44px;
+  padding: var(--e1) 0.75rem;
+  border: 0.0625rem solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo);
+  color: var(--tinta);
+  font: inherit;
+}
+
+form textarea {
+  min-block-size: 6rem;
+  resize: vertical;
+}
+
+/* ---------------------------------------------------------------------
+   3. Dos columnas desde 48em
+      Etiquetas en la primera columna; campos y ayudas en la segunda.
+      El grupo de ejemplares y las casillas ocupan la fila completa.
+   --------------------------------------------------------------------- */
+@media (width >= 48em) {
+  form > fieldset {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: var(--e3);
+    padding: var(--e3);
+  }
+
+  form > fieldset > label {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  form > fieldset > input,
+  form > fieldset > textarea,
+  form > fieldset > p[id^="ayuda"] {
+    grid-column: 2;
+  }
+
+  /* El grupo de ejemplares ocupa toda la fila */
+  form > fieldset > fieldset {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   4. Grupo de ejemplares
+      Grid de dos columnas (botón | etiqueta): en el teléfono, un
+      ejemplar por línea; desde 48em, los tres en fila. Así el botón
+      nunca se separa de su etiqueta. accent-color da el color del sitio
+      sin redibujar los controles. El e.1 deshabilitado se ve tachado y
+      su explicación (aria-describedby) sigue a la vista.
+   --------------------------------------------------------------------- */
+form > fieldset > fieldset {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--e1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--e1) var(--e2) var(--e2);
+  border: 0.0625rem dashed var(--borde);
+  border-radius: var(--radio);
+}
+
+form > fieldset > fieldset legend {
+  font-size: 1rem;
+}
+
+form input[type="radio"],
+form input[type="checkbox"] {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0.675rem 0 0;
+  align-self: start;
+  accent-color: var(--primario);
+}
+
+form input[type="radio"] + label,
+form input[type="checkbox"] + label {
+  display: block;
+  min-block-size: 2.75rem;
+  padding-block: 0.625rem;
+}
+
+/* Ayuda del e.1: dentro del grupo, a todo el ancho. Más específica que
+   la regla de las ayudas de los campos para que gane la cascada. */
+form > fieldset > fieldset > p[id^="ayuda"] {
+  grid-column: 1 / -1;
+  margin: var(--e1) 0 0;
+}
+
+/* El e.1 no se presta: tachado y en tono suave (el texto sigue ahí) */
+form input[type="radio"]:disabled + label {
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+@media (width >= 48em) {
+  form > fieldset > fieldset {
+    grid-template-columns: repeat(3, auto auto);
+    justify-content: start;
+  }
+
+  form > fieldset > fieldset > label {
+    margin-inline-end: var(--e3);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   5. Casillas de las condiciones
+      La casilla y su etiqueta, lado a lado aunque el texto ocupe varias
+      líneas.
+   --------------------------------------------------------------------- */
+form > fieldset:has(> input[type="checkbox"]) {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--e1);
+  row-gap: 0;
+}
+
+form > fieldset > input[type="checkbox"] {
+  grid-column: 1;
+  inline-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+form > fieldset > input[type="checkbox"] + label {
+  grid-column: 2;
+  align-self: start;
+}
+
+/* Observaciones: ocupa toda la fila en el teléfono */
+form > fieldset:has(> input[type="checkbox"]) > label[for="observaciones"],
+form > fieldset:has(> input[type="checkbox"]) > textarea,
+form > fieldset:has(> input[type="checkbox"]) > p[id^="ayuda"] {
+  grid-column: 1 / -1;
+}
+
+form > fieldset:has(> input[type="checkbox"]) > label[for="observaciones"] {
+  margin-block-start: var(--e2);
+}
+
+form > fieldset:has(> input[type="checkbox"]) > textarea {
+  margin-block-start: var(--e1);
+}
+
+form > fieldset:has(> input[type="checkbox"]) > p[id^="ayuda"] {
+  margin-block-start: var(--e1);
+}
+
+/* Desde 48em: tres columnas (casilla | 10rem | resto). Así la etiqueta
+   de Observaciones ocupa 13rem y su campo queda alineado con los de
+   los otros grupos. */
+@media (width >= 48em) {
+  form > fieldset:has(> input[type="checkbox"]) {
+    grid-template-columns: 1.5rem 10rem minmax(0, 1fr);
+    column-gap: var(--e3);
+  }
+
+  form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] {
+    grid-column: 1;
+  }
+
+  form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] + label {
+    grid-column: 2 / -1;
+  }
+
+  form > fieldset:has(> input[type="checkbox"]) > label[for="observaciones"] {
+    grid-column: 1 / 3;
+    align-self: start;
+    margin-block-start: var(--e2);
+    padding-block-start: 0.625rem;
+  }
+
+  form > fieldset:has(> input[type="checkbox"]) > textarea,
+  form > fieldset:has(> input[type="checkbox"]) > p[id^="ayuda"] {
+    grid-column: 3;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   6. Estados
+      :user-invalid solo se activa después de que el usuario toca el
+      campo o intenta enviar: no marca en rojo un formulario recién
+      abierto. El borde más grueso no depende solo del color.
+   --------------------------------------------------------------------- */
+input:user-invalid,
+textarea:user-invalid {
+  border: 0.125rem solid var(--error);
+}
+
+/* ---------------------------------------------------------------------
+   7. Botones
+   --------------------------------------------------------------------- */
+form button {
+  min-block-size: 44px;
+  margin: 0 var(--e2) var(--e2) 0;
+  padding: var(--e1) var(--e3);
+  border: 0.125rem solid var(--primario);
+  border-radius: var(--radio);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Enviar: relleno con el color primario */
+form button[type="submit"] {
+  background: var(--primario);
+  color: var(--sobre-primario);
+}
+
+/* Borrar (si el formulario lo incluye): solo con borde */
+form button[type="reset"] {
+  background: transparent;
+  color: var(--primario);
+}
+
+form button:hover {
+  filter: brightness(0.92);
+}
