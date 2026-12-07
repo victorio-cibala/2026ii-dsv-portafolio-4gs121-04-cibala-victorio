@@ -7,7 +7,7 @@
 "use strict";
 
 const SERVICIOS = [
-  { codigo: "CON-01", nombre: "Consulta general", categoria: "consulta", precioPerro: 25, precioGato: 22, duracionMin: 30 },
+  { "codigo": "CON-01", "nombre": "Consulta general", "categoria": "consulta", "precioPerro": 25, "precioGato": 22, "duracionMin": 30 },
   { codigo: "VAC-01", nombre: "Vacuna antirrábica", categoria: "vacunas", precioPerro: 18, precioGato: 16, duracionMin: 15 },
   { codigo: "VAC-02", nombre: "Vacuna polivalente canina", categoria: "vacunas", precioPerro: 22, precioGato: null, duracionMin: 15 },
   { codigo: "VAC-03", nombre: "Vacuna triple felina", categoria: "vacunas", precioPerro: null, precioGato: 20, duracionMin: 15 },
